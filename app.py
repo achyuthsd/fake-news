@@ -29,6 +29,6 @@ def predict_news(data: NewsInput):
     pred = model.predict(padded)[0][0]
 
     if pred > 0.5:
-        return {"prediction": "REAL", "confidence": float(pred)}
+        return {"prediction": "FAKE", "confidence": float(pred)}
     else:
-        return {"prediction": "FAKE", "confidence": float(1 - pred)}
+        return {"prediction": "REAL", "confidence": float(1 - pred)}
